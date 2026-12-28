@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEJ | Official Store</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #101010;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 25px;
+  text-align: center;
+  border-bottom: 1px solid #333;
+}
+
+.logo {
+  font-size: 42px;
+  font-weight: bold;
+  letter-spacing: 12px;
+}
+
+header p {
+  color: #aaa;
+  letter-spacing: 3px;
+}
+
+nav {
+  text-align: center;
+  padding: 18px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 15px;
+}
+
+.hero {
+  padding: 75px 20px;
+  text-align: center;
+  background: #1b1b1b;
+}
+
+.hero h1 {
+  font-size: 45px;
+  letter-spacing: 4px;
+}
+
+.hero p { color: #bbb; }
+
+.products {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.product {
+  background: #202020;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.product img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  background: #333;
+}
+
+.product h3 { margin-bottom: 8px; }
+
+.price {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+select {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  background: #111;
+  color: white;
+  border: 1px solid #555;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  background: white;
+  color: black;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover { background: #ccc; }
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #aaa;
+  border-top: 1px solid #333;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">TEJ</div>
+  <p>BE DIFFERENT. BE TEJ.</p>
+</header>
+
+<nav>
+  <a href="#home">Accueil</a>
+  <a href="#shop">Shop</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section class="hero" id="home">
+  <h1>WELCOME TO TEJ</h1>
+  <p>Discover your own style.</p>
+  <a href="#shop">
+    <button style="max-width:180px">SHOP NOW</button>
+  </a>
+</section>
+
+<section class="products" id="shop">
+  <h2>OUR COLLECTION</h2>
+
+  <div class="grid">
+
+    <div class="product">
+      <img src="images/black-tee.jpg" alt="Black Tee">
+      <h3>BLACK TEE</h3>
+      <p class="price">40 DT</p>
+      <select id="black">
+        <option value="S">Size S</option>
+        <option value="M">Size M</option>
+        <option value="L">Size L</option>
+        <option value="XL">Size XL</option>
+      </select>
+      <button onclick="order('Black Tee',40,'black')">
+        ORDER NOW
+      </button>
+    </div>
+
+    <div class="product">
+      <img src="images/white-tee.jpg" alt="White Tee">
+      <h3>WHITE TEE</h3>
+      <p class="price">45 DT</p>
+      <select id="white">
+        <option value="S">Size S</option>
+        <option value="M">Size M</option>
+        <option value="L">Size L</option>
+        <option value="XL">Size XL</option>
+      </select>
+      <button onclick="order('White Tee',45,'white')">
+        ORDER NOW
+      </button>
+    </div>
+
+    <div class="product">
+      <img src="images/hoodie.jpg" alt="Hoodie">
+      <h3>TEJ HOODIE</h3>
+      <p class="price">65 DT</p>
+      <select id="hoodie">
+        <option value="S">Size S</option>
+        <option value="M">Size M</option>
+        <option value="L">Size L</option>
+        <option value="XL">Size XL</option>
+      </select>
+      <button onclick="order('Hoodie',65,'hoodie')">
+        ORDER NOW
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<footer id="contact">
+  <h2>TEJ</h2>
+  <p>Tunis, Tunisia</p>
+  <p>Contact: +216 26168973</p>
+  <p>© 2026 TEJ Store. All rights reserved.</p>
+</footer>
+
+<script>
+function order(product, price, id) {
+  const size = document.getElementById(id).value;
+  const message =
+    `Bonjour TEJ! Je veux commander ${product}, taille ${size}, prix ${price} DT.`;
+
+  window.open(
+    "https://wa.me/21626168973?text=" +
+    encodeURIComponent(message),
+    "_blank"
+  );
+}
+</script>
+
+</body>
+</html>
